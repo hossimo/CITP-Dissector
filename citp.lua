@@ -188,15 +188,18 @@ function citp_proto.dissector(buffer,pinfo,tree)
       end
       listeningport = 0
 
+      -- Read type
       start = 26
-      name = buffer(start):string()
       count = string.find(buffer(start):string(),"\0",1)
       subtree:add(buffer(start, count),"Type: ".. buffer(start):string())
+      
+      -- Read name (and store in name)
       start = start+count
-
+      name = buffer(start):string()
       count = string.find(buffer(start):string(),"\0",1)
       subtree:add(buffer(start, count),"Name: ".. name)
 
+      -- Read state
       start = start+count
       count = string.find(buffer(start):string(),"\0",1)
       subtree:add(buffer(start, count),"State: ".. buffer(start):string())
